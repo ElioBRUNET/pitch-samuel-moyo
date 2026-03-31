@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposition — Samuel Moyo · NovaFlow Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0d0d0d;
+      --white: #ffffff;
+      --gray-100: #f5f5f5;
+      --gray-200: #e8e8e8;
+      --gray-400: #9a9a9a;
+      --gray-600: #555555;
+      --gray-800: #2a2a2a;
+      --accent: #1a1a1a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .nav-logo {
+      font-family: 'IBM Plex Sans', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: var(--black);
+    }
+    .nav-tag {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--gray-400);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 48px 80px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    section.full-bleed {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    /* ── COVER ── */
+    .cover {
+      min-height: 100vh;
+      background: var(--black);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 120px 10vw 80px;
+      max-width: 100%;
+    }
+    .cover-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 32px;
+    }
+    .cover-title {
+      font-family: 'IBM Plex Sans', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.15;
+      color: var(--white);
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+    .cover-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--gray-400);
+      max-width: 480px;
+    }
+    .cover-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gray-600);
+      margin: 32px 0;
+    }
+    .cover-meta {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--gray-600);
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-family: 'IBM Plex Sans', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(28px, 3.5vw, 46px);
+      line-height: 1.2;
+      color: var(--black);
+      margin-bottom: 32px;
+      max-width: 680px;
+    }
+    .section-body {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--gray-600);
+      max-width: 620px;
+      margin-bottom: 16px;
+    }
+
+    /* ── LISTE ITEMS ── */
+    .item-list {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .item {
+      display: flex;
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .item:first-child { border-top: 1px solid var(--gray-200); }
+    .item-num {
+      font-family: 'IBM Plex Sans', serif;
+      font-style: italic;
+      font-size: 11px;
+      color: var(--gray-400);
+      min-width: 28px;
+      padding-top: 2px;
+    }
+    .item-content {}
+    .item-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+    .item-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray-600);
+      line-height: 1.5;
+    }
+
+    /* ── TWO COL ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .col-card {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      padding: 32px;
+    }
+    .col-card.dark {
+      background: var(--black);
+      border-color: var(--black);
+      color: var(--white);
+    }
+    .col-card-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 16px;
+    }
+    .col-card.dark .col-card-eyebrow { color: var(--gray-600); }
+    .col-card-title {
+      font-family: 'IBM Plex Sans', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .col-card.dark .col-card-title { color: var(--white); }
+    .col-card-price {
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 16px 0 8px;
+    }
+    .col-card.dark .col-card-price { color: var(--white); }
+    .col-card-note {
+      font-size: 12px;
+      color: var(--gray-400);
+    }
+    .col-card.dark .col-card-note { color: var(--gray-600); }
+
+    /* ── STEPS ── */
+    .steps {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      counter-reset: step;
+    }
+    .step {
+      display: flex;
+      gap: 32px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--gray-200);
+      align-items: flex-start;
+    }
+    .step:first-child { border-top: 1px solid var(--gray-200); }
+    .step-num {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--gray-400);
+      min-width: 20px;
+    }
+    .step-text {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--black);
+    }
+    .step-text strong { font-weight: 500; }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight-box {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px;
+      margin-top: 48px;
+      text-align: center;
+    }
+    .highlight-box .section-title {
+      color: var(--white);
+      margin: 0 auto 16px;
+    }
+    .highlight-box p {
+      font-size: 14px;
+      color: var(--gray-400);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--black);
+      min-height: 60vh;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 100px 10vw;
+      max-width: 100%;
+    }
+    .cta-section .section-title { color: var(--white); }
+    .cta-section .section-body { color: var(--gray-400); }
+    .cta-steps {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .cta-step {
+      display: flex;
+      gap: 24px;
+      padding: 18px 0;
+      border-bottom: 1px solid #222;
+    }
+    .cta-step:first-child { border-top: 1px solid #222; }
+    .cta-step-num {
+      font-size: 11px;
+      color: #555;
+      min-width: 20px;
+    }
+    .cta-step-text {
+      font-size: 14px;
+      font-weight: 300;
+      color: #ccc;
+    }
+    .cta-step-text strong { color: var(--white); font-weight: 500; }
+    .cta-tag {
+      margin-top: 48px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #444;
+    }
+
+    /* ── TOTAL BAR ── */
+    .total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 32px;
+      padding: 24px 32px;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+    }
+    .total-label {
+      font-size: 13px;
+      color: var(--gray-600);
+      font-weight: 300;
+    }
+    .total-price {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 48px;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--white);
+    }
+    footer span {
+      font-size: 12px;
+      color: var(--gray-400);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 16px 24px; }
+      section { padding: 100px 24px 60px; }
+      .cover, .cta-section { padding: 100px 24px 60px; }
+      .two-col { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+      .total-bar { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">NovaFlow Media</span>
+  <span class="nav-tag">Proposition · Samuel Moyo</span>
+</nav>
+
+<!-- COVER -->
+<section class="full-bleed">
+  <div class="cover">
+    <p class="cover-eyebrow">NovaFlow Media · Mars 2026</p>
+    <h1 class="cover-title">Votre Instagram, de zéro à une machine d'attraction.</h1>
+    <div class="cover-divider"></div>
+    <p class="cover-sub">Accompagnement stratégie & contenu — conçu pour Samuel Moyo, Swiss Life Select.</p>
+    <p class="cover-meta" style="margin-top: 48px;">2 phases · Rebranding + Contenu long terme · Done For You</p>
+  </div>
+</section>
+
+<!-- LE CONSTAT -->
+<section>
+  <p class="section-eyebrow">01 — Le constat</p>
+  <h2 class="section-title">Vous avez un profil Instagram. Mais il ne travaille pas pour vous.</h2>
+  <p class="section-body">Aujourd'hui, votre compte ne reflète pas vraiment qui vous êtes. Il n'attire pas les recrues que vous cherchez, et il ne construit pas votre crédibilité auprès de vos prospects.</p>
+  <p class="section-body">Pourtant, votre parcours, votre expertise chez Swiss Life Select — ils ont une valeur énorme. Il manque juste le système pour les mettre en avant.</p>
+
+  <div class="item-list">
+    <div class="item">
+      <span class="item-num">—</span>
+      <div class="item-content">
+        <p class="item-title">Pas de positionnement clair</p>
+        <p class="item-desc">Votre profil ne dit pas en 3 secondes ce que vous faites, pour qui, et pourquoi vous choisir.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">—</span>
+      <div class="item-content">
+        <p class="item-title">Aucune attraction organique</p>
+        <p class="item-desc">Ni recrues, ni prospects qualifiés ne viennent naturellement via votre compte.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">—</span>
+      <div class="item-content">
+        <p class="item-title">Votre histoire n'est pas racontée</p>
+        <p class="item-desc">Votre parcours Swiss Life Select est une preuve de crédibilité puissante — elle n'est nulle part visible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROCHE -->
+<section style="background: var(--gray-100);">
+  <p class="section-eyebrow">02 — Notre approche</p>
+  <h2 class="section-title">Deux phases. Un objectif : un Instagram qui attire.</h2>
+  <p class="section-body">On travaille en deux temps. D'abord, on repart de zéro et on construit les fondations. Ensuite, on crée du contenu régulier qui fait grandir votre audience mois après mois.</p>
+  <p class="section-body" style="margin-top: 8px;">Vous filmez. Vous vivez votre activité. On s'occupe du reste.</p>
+
+  <div class="two-col" style="margin-top: 40px;">
+    <div class="col-card">
+      <p class="col-card-eyebrow">Phase 1</p>
+      <p class="col-card-title">Rebranding complet</p>
+      <p style="font-size: 13px; color: var(--gray-600); font-weight: 300; margin-top: 12px;">Done For You · 1 mois · Effort minimal de votre côté</p>
+    </div>
+    <div class="col-card dark">
+      <p class="col-card-eyebrow">Phase 2</p>
+      <p class="col-card-title">Accompagnement contenu</p>
+      <p style="font-size: 13px; color: #666; font-weight: 300; margin-top: 12px;">4 mois · 5 posts/semaine · 100% montage délégué</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 1 -->
+<section>
+  <p class="section-eyebrow">03 — Phase 1 · Rebranding</p>
+  <h2 class="section-title">Le rebranding. Done For You.</h2>
+  <p class="section-body">En un mois, votre Instagram est transformé. Votre seule action : nous envoyer vos photos et faire le tournage podcast déjà réservé.</p>
+
+  <div class="item-list">
+    <div class="item">
+      <span class="item-num">01</span>
+      <div class="item-content">
+        <p class="item-title">Stratégie d'image</p>
+        <p class="item-desc">Document PDF complet — l'image que vous voulez donner en ligne et la feuille de route pour y arriver.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">02</span>
+      <div class="item-content">
+        <p class="item-title">Story Highlights — 4 séquences</p>
+        <p class="item-desc">5 stories par highlight : Mon Histoire · Témoignage Client · Valeur · Recrutement.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">03</span>
+      <div class="item-content">
+        <p class="item-title">Nouvelle bio Instagram</p>
+        <p class="item-desc">Repositionnée, claire, orientée recrutement et prospects qualifiés.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">04</span>
+      <div class="item-content">
+        <p class="item-title">18 posts prêts à publier</p>
+        <p class="item-desc">Contenu sur 2 semaines pour remettre votre compte à plat et lancer la dynamique.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">05</span>
+      <div class="item-content">
+        <p class="item-title">Audit + nettoyage des anciens posts</p>
+        <p class="item-desc">On identifie ce qu'on garde, ce qu'on supprime pour être cohérent avec votre nouvelle image.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">06</span>
+      <div class="item-content">
+        <p class="item-title">9 vidéos podcast montées</p>
+        <p class="item-desc">Extraites de votre tournage existant. On vous guide si quelques vidéos complémentaires sont nécessaires.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">07</span>
+      <div class="item-content">
+        <p class="item-title">9 carrousels statiques</p>
+        <p class="item-desc">3 à 7 slides, centrés sur votre activité, votre expertise et votre parcours Swiss Life Select.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 2 -->
+<section style="background: var(--gray-100);">
+  <p class="section-eyebrow">04 — Phase 2 · Accompagnement</p>
+  <h2 class="section-title">4 mois pour construire votre audience.</h2>
+  <p class="section-body">On maintient une cadence de contenu régulière, on analyse ce qui fonctionne et on amplifie avec la publicité Meta.</p>
+
+  <div class="item-list">
+    <div class="item">
+      <span class="item-num">—</span>
+      <div class="item-content">
+        <p class="item-title">5 posts par semaine</p>
+        <p class="item-desc">Mix autorité (style coaching) + authenticité (face caméra, téléphone). Votre histoire Swiss Life Select au cœur.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">—</span>
+      <div class="item-content">
+        <p class="item-title">1 Reel par semaine — 100% monté</p>
+        <p class="item-desc">Vous filmez, on monte. Aucun temps passé en édition de votre côté.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">—</span>
+      <div class="item-content">
+        <p class="item-title">1 call hebdomadaire</p>
+        <p class="item-desc">Pour aligner, valider, ajuster. On avance ensemble chaque semaine.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">—</span>
+      <div class="item-content">
+        <p class="item-title">Analyse mensuelle</p>
+        <p class="item-desc">Ce qui a marché, ce qui n'a pas marché, comment on améliore le mois suivant.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">—</span>
+      <div class="item-content">
+        <p class="item-title">Publicité Meta intégrée</p>
+        <p class="item-desc">Retargeting des personnes qui ont déjà interagi avec vos contenus — pour amplifier sans repartir de zéro.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="item-num">—</span>
+      <div class="item-content">
+        <p class="item-title">Support WhatsApp illimité</p>
+        <p class="item-desc">Une question, une idée, un blocage — on est disponibles. Réponse sous 24h.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h3 class="section-title" style="font-size: 22px; text-align: center;">En 4 mois : un Instagram qui retrace votre parcours Swiss Life Select, attire de nouveaux recrues et convertit des prospects en rendez-vous.</h3>
+  </div>
+</section>
+
+<!-- INVESTISSEMENT -->
+<section>
+  <p class="section-eyebrow">05 — Investissement</p>
+  <h2 class="section-title">Votre investissement.</h2>
+
+  <div class="two-col">
+    <div class="col-card">
+      <p class="col-card-eyebrow">Phase 1 — Rebranding</p>
+      <p class="col-card-title">Done For You · 1 mois</p>
+      <p class="col-card-price">CHF 3'500</p>
+      <p class="col-card-note">Paiement en une fois au démarrage</p>
+    </div>
+    <div class="col-card dark">
+      <p class="col-card-eyebrow">Phase 2 — Accompagnement</p>
+      <p class="col-card-title">4 mois · tout inclus</p>
+      <p class="col-card-price">CHF 7'500</p>
+      <p class="col-card-note">Paiement mensuel ou en une fois</p>
+    </div>
+  </div>
+
+  <div class="total-bar">
+    <span class="total-label">Les deux phases ensemble</span>
+    <span class="total-price">CHF 11'000</span>
+  </div>
+</section>
+
+<!-- PROCHAINES ÉTAPES -->
+<section class="full-bleed">
+  <div class="cta-section">
+    <p class="section-eyebrow" style="color: #555;">06 — Prochaines étapes</p>
+    <h2 class="section-title" style="color: white;">Prêt à commencer, Samuel ?</h2>
+    <p class="section-body">Voilà comment ça se passe concrètement — de votre go au premier contenu publié.</p>
+
+    <div class="cta-steps">
+      <div class="cta-step">
+        <span class="cta-step-num">01</span>
+        <span class="cta-step-text"><strong>Vous nous confirmez votre go</strong> — par message ou en répondant à ce Loom.</span>
+      </div>
+      <div class="cta-step">
+        <span class="cta-step-num">02</span>
+        <span class="cta-step-text"><strong>Call de démarrage</strong> — 30 min pour aligner la stratégie et les accès.</span>
+      </div>
+      <div class="cta-step">
+        <span class="cta-step-num">03</span>
+        <span class="cta-step-text"><strong>Vous nous envoyez vos photos + accès Instagram</strong> — on prend en main.</span>
+      </div>
+      <div class="cta-step">
+        <span class="cta-step-num">04</span>
+        <span class="cta-step-text"><strong>On démarre sous 48h</strong> — rebranding en cours, livrables dans le mois.</span>
+      </div>
+    </div>
+
+    <p class="cta-tag" style="margin-top: 64px;">Antoine & Elio · NovaFlow Media · novaflowmedia.ch</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>NovaFlow Media — Proposition pour Samuel Moyo · Swiss Life Select</span>
+  <span>Mars 2026</span>
+</footer>
+
+</body>
+</html>
