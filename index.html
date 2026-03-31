@@ -15,7 +15,7 @@
       --gray-200: #e2e2e2;
       --gray-400: #999;
       --gray-600: #555;
-      --accent: #c8ff00; /* lime accent for contrast pops */
+      --accent: #666; /* gray accent - no yellow */
     }
 
     html, body {
@@ -118,7 +118,7 @@
       margin-bottom: 4vh;
       width: fit-content;
     }
-    .cover-badge span { color: var(--accent); }
+    .cover-badge span { color: #888; }
 
     .cover-title {
       font-family: 'IBM Plex Sans', serif;
@@ -235,7 +235,7 @@
       height: 3px;
       background: var(--gray-200);
     }
-    .price-card.featured::before { background: var(--accent); }
+    .price-card.featured::before { background: #888; }
     .price-tag {
       font-size: 11px;
       letter-spacing: 0.14em;
@@ -406,18 +406,18 @@
     /* ── DECORATIVE BG ELEMENTS ── */
     .bg-number {
       position: absolute;
-      right: 5vw;
-      bottom: 6vh;
+      top: 3vh;
+      right: 3vw;
       font-family: 'IBM Plex Sans', serif;
-      font-weight: 600;
-      font-size: 22vw;
-      color: #0f0f0f;
+      font-weight: 300;
+      font-size: 14px;
+      color: #444;
       line-height: 1;
       pointer-events: none;
       user-select: none;
-      letter-spacing: -0.05em;
+      letter-spacing: 0.1em;
     }
-    .slide-light .bg-number { color: #f0f0f0; }
+    .slide-light .bg-number { color: #aaa; }
   </style>
 </head>
 <body>
@@ -459,7 +459,7 @@
         <p class="item-desc">Ton parcours Swiss Life Select est une preuve de crédibilité puissante. Elle n'est nulle part.</p>
       </div>
     </div>
-    <div class="accent-box" style="margin-top: 3vh;">
+    <div style="margin-top: 3vh; padding: 2.5vh 2.5vw; background: #222; color: var(--white); font-size: clamp(14px, 1.5vw, 18px); font-weight: 500; line-height: 1.4; max-width: 60vw;">
       Pourtant, ton expertise a une valeur énorme. Il manque juste le système pour la mettre en avant.
     </div>
   </div>
@@ -476,10 +476,10 @@
         <p class="item-name" style="font-size: clamp(18px, 2vw, 26px); font-family: 'IBM Plex Sans', serif; font-style: italic; font-weight: 300; color: white; margin: 1vh 0;">Rebranding complet</p>
         <p class="item-desc">Done For You · 1 mois · effort minimal de ta part</p>
       </div>
-      <div class="item-cell" style="background: var(--accent); padding: 3vh 2.5vw;">
-        <p class="item-num" style="font-size: 32px; color: rgba(0,0,0,0.15); font-family: 'IBM Plex Sans', serif; font-weight: 600;">02</p>
-        <p class="item-name" style="font-size: clamp(18px, 2vw, 26px); font-family: 'IBM Plex Sans', serif; font-style: italic; font-weight: 300; color: black; margin: 1vh 0;">Accompagnement contenu</p>
-        <p class="item-desc" style="color: #333;">4 mois · 5 posts/semaine · 100% montage délégué</p>
+      <div class="item-cell" style="background: #222; padding: 3vh 2.5vw;">
+        <p class="item-num" style="font-size: 32px; color: #333; font-family: 'IBM Plex Sans', serif; font-weight: 600;">02</p>
+        <p class="item-name" style="font-size: clamp(18px, 2vw, 26px); font-family: 'IBM Plex Sans', serif; font-style: italic; font-weight: 300; color: white; margin: 1vh 0;">Accompagnement contenu</p>
+        <p class="item-desc" style="color: #888;">4 mois · 5 posts/semaine · 100% montage délégué</p>
       </div>
     </div>
   </div>
@@ -571,7 +571,7 @@
     <p class="eyebrow">L'objectif en 4 mois</p>
     <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: #1e1e1e; margin-top: 3vh; border: 1px solid #1e1e1e;">
       <div style="background: #0d0d0d; padding: 4vh 2.5vw;">
-        <p style="font-family: 'IBM Plex Sans', serif; font-weight: 600; font-size: clamp(48px, 6vw, 80px); color: var(--accent); line-height: 1; letter-spacing: -0.03em;">×5</p>
+        <p style="font-family: 'IBM Plex Sans', serif; font-weight: 600; font-size: clamp(48px, 6vw, 80px); color: var(--white); line-height: 1; letter-spacing: -0.03em;">×5</p>
         <p style="font-size: clamp(13px, 1.3vw, 16px); font-weight: 300; color: #666; margin-top: 1.5vh; line-height: 1.5;">Posts par semaine, cohérents, montés, publiés.</p>
       </div>
       <div style="background: #0d0d0d; padding: 4vh 2.5vw;">
@@ -583,7 +583,7 @@
         <p style="font-size: clamp(13px, 1.3vw, 16px); font-weight: 300; color: #666; margin-top: 1.5vh; line-height: 1.5;">Temps passé en montage vidéo. On prend tout en charge.</p>
       </div>
     </div>
-    <div class="accent-box" style="max-width: 80vw; margin-top: 3vh; font-size: clamp(14px, 1.5vw, 20px);">
+    <div style="max-width: 80vw; margin-top: 3vh; padding: 2.5vh 2.5vw; background: #1a1a1a; color: var(--white); font-size: clamp(14px, 1.5vw, 20px); font-weight: 500; line-height: 1.4;">
       En 4 mois : un Instagram qui retrace ton parcours Swiss Life Select, attire de nouvelles recrues et convertit des prospects en rendez-vous.
     </div>
   </div>
