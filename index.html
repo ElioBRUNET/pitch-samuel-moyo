@@ -3,620 +3,701 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Proposition — Samuel Moyo · NovaFlow Media</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <title>Proposition Samuel Moyo · NovaFlow Media</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --black: #0d0d0d;
+      --black: #0a0a0a;
       --white: #ffffff;
-      --gray-100: #f5f5f5;
-      --gray-200: #e8e8e8;
-      --gray-400: #9a9a9a;
-      --gray-600: #555555;
-      --gray-800: #2a2a2a;
-      --accent: #1a1a1a;
+      --gray-100: #f4f4f4;
+      --gray-200: #e2e2e2;
+      --gray-400: #999;
+      --gray-600: #555;
+      --accent: #c8ff00; /* lime accent for contrast pops */
     }
 
-    html { scroll-behavior: smooth; }
-
-    body {
+    html, body {
+      width: 100%; height: 100%;
       font-family: 'DM Sans', sans-serif;
-      background: var(--white);
-      color: var(--black);
-      font-size: 16px;
-      line-height: 1.65;
+      background: #111;
+      overflow: hidden;
     }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 18px 48px;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--gray-200);
-    }
-    .nav-logo {
-      font-family: 'IBM Plex Sans', serif;
-      font-style: italic;
-      font-weight: 300;
-      font-size: 15px;
-      letter-spacing: 0.02em;
-      color: var(--black);
-    }
-    .nav-tag {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--gray-400);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    /* ── DECK WRAPPER ── */
+    #deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
     }
 
-    /* ── SECTIONS ── */
-    section {
-      min-height: 100vh;
+    /* ── SLIDES ── */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 120px 48px 80px;
-      max-width: 960px;
-      margin: 0 auto;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: translateX(60px);
+      padding: 6vh 7vw;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(0);
+    }
+    .slide.exit {
+      opacity: 0;
+      transform: translateX(-60px);
     }
 
-    section.full-bleed {
-      max-width: 100%;
-      padding: 0;
-    }
+    /* ── SLIDE THEMES ── */
+    .slide-dark { background: var(--black); color: var(--white); }
+    .slide-light { background: var(--white); color: var(--black); }
+    .slide-gray { background: #141414; color: var(--white); }
+    .slide-split { background: var(--white); color: var(--black); }
 
-    /* ── COVER ── */
-    .cover {
-      min-height: 100vh;
-      background: var(--black);
-      color: var(--white);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 120px 10vw 80px;
-      max-width: 100%;
-    }
-    .cover-eyebrow {
-      font-size: 11px;
+    /* ── TYPOGRAPHY ── */
+    .eyebrow {
+      font-size: clamp(10px, 1.1vw, 13px);
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--gray-400);
-      margin-bottom: 32px;
+      margin-bottom: 2vh;
+      font-weight: 400;
     }
+    .slide-dark .eyebrow, .slide-gray .eyebrow { color: #555; }
+
+    .title {
+      font-family: 'IBM Plex Sans', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(32px, 5vw, 68px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .title em { font-style: normal; font-weight: 600; }
+
+    .subtitle {
+      font-size: clamp(14px, 1.6vw, 20px);
+      font-weight: 300;
+      color: var(--gray-400);
+      margin-top: 2vh;
+      max-width: 55vw;
+      line-height: 1.5;
+    }
+    .slide-light .subtitle { color: var(--gray-600); }
+
+    .body-text {
+      font-size: clamp(13px, 1.4vw, 17px);
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--gray-600);
+      max-width: 52vw;
+    }
+    .slide-dark .body-text, .slide-gray .body-text { color: #aaa; }
+
+    /* ── COVER SPECIFICS ── */
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      padding: 8px 16px;
+      font-size: 12px;
+      color: #666;
+      letter-spacing: 0.06em;
+      margin-bottom: 4vh;
+      width: fit-content;
+    }
+    .cover-badge span { color: var(--accent); }
+
     .cover-title {
       font-family: 'IBM Plex Sans', serif;
       font-style: italic;
       font-weight: 300;
-      font-size: clamp(36px, 5vw, 64px);
-      line-height: 1.15;
+      font-size: clamp(40px, 6.5vw, 88px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
       color: var(--white);
-      max-width: 760px;
-      margin-bottom: 28px;
+      max-width: 80vw;
     }
-    .cover-sub {
-      font-size: 15px;
-      font-weight: 300;
-      color: var(--gray-400);
-      max-width: 480px;
+    .cover-title strong {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--white);
     }
+
     .cover-divider {
-      width: 40px;
-      height: 1px;
-      background: var(--gray-600);
-      margin: 32px 0;
-    }
-    .cover-meta {
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      color: var(--gray-600);
+      width: 48px; height: 1px;
+      background: #333;
+      margin: 3vh 0;
     }
 
-    /* ── SECTION TITLES ── */
-    .section-eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gray-400);
-      margin-bottom: 20px;
+    .cover-sub {
+      font-size: clamp(13px, 1.5vw, 17px);
+      font-weight: 300;
+      color: #555;
+      max-width: 50vw;
     }
-    .section-title {
+
+    /* ── BIG NUMBER ── */
+    .big-stat {
       font-family: 'IBM Plex Sans', serif;
-      font-style: italic;
-      font-weight: 300;
-      font-size: clamp(28px, 3.5vw, 46px);
-      line-height: 1.2;
-      color: var(--black);
-      margin-bottom: 32px;
-      max-width: 680px;
+      font-weight: 600;
+      font-size: clamp(64px, 12vw, 160px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--white);
     }
-    .section-body {
-      font-size: 15px;
+    .big-stat-label {
+      font-size: clamp(13px, 1.4vw, 17px);
       font-weight: 300;
-      color: var(--gray-600);
-      max-width: 620px;
-      margin-bottom: 16px;
+      color: #555;
+      margin-top: 1vh;
+      max-width: 40vw;
+      line-height: 1.5;
     }
 
-    /* ── LISTE ITEMS ── */
-    .item-list {
-      margin-top: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
+    /* ── ITEM LIST ── */
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      background: var(--gray-200);
+      margin-top: 4vh;
+      border: 1px solid var(--gray-200);
     }
-    .item {
-      display: flex;
-      gap: 24px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--gray-200);
+    .slide-dark .item-grid, .slide-gray .item-grid {
+      background: #1e1e1e;
+      border-color: #1e1e1e;
     }
-    .item:first-child { border-top: 1px solid var(--gray-200); }
+    .item-cell {
+      background: var(--white);
+      padding: 2.5vh 2vw;
+    }
+    .slide-dark .item-cell, .slide-gray .item-cell {
+      background: #111;
+    }
     .item-num {
       font-family: 'IBM Plex Sans', serif;
       font-style: italic;
       font-size: 11px;
       color: var(--gray-400);
-      min-width: 28px;
-      padding-top: 2px;
+      margin-bottom: 1vh;
     }
-    .item-content {}
-    .item-title {
-      font-size: 14px;
+    .item-name {
+      font-size: clamp(13px, 1.3vw, 16px);
       font-weight: 500;
       color: var(--black);
-      margin-bottom: 4px;
+      margin-bottom: 0.5vh;
     }
+    .slide-dark .item-name, .slide-gray .item-name { color: var(--white); }
     .item-desc {
-      font-size: 13px;
+      font-size: clamp(11px, 1.1vw, 13px);
       font-weight: 300;
       color: var(--gray-600);
       line-height: 1.5;
     }
+    .slide-dark .item-desc, .slide-gray .item-desc { color: #666; }
 
-    /* ── TWO COL ── */
-    .two-col {
+    /* ── PRICE CARDS ── */
+    .price-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      margin-top: 40px;
+      gap: 2vw;
+      margin-top: 4vh;
     }
-    .col-card {
-      background: var(--gray-100);
+    .price-card {
+      padding: 3.5vh 2.5vw;
       border: 1px solid var(--gray-200);
-      padding: 32px;
+      background: var(--gray-100);
+      position: relative;
+      overflow: hidden;
     }
-    .col-card.dark {
+    .price-card.featured {
       background: var(--black);
       border-color: var(--black);
       color: var(--white);
     }
-    .col-card-eyebrow {
-      font-size: 10px;
-      letter-spacing: 0.16em;
+    .price-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gray-200);
+    }
+    .price-card.featured::before { background: var(--accent); }
+    .price-tag {
+      font-size: 11px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gray-400);
-      margin-bottom: 16px;
+      margin-bottom: 1.5vh;
     }
-    .col-card.dark .col-card-eyebrow { color: var(--gray-600); }
-    .col-card-title {
+    .price-card.featured .price-tag { color: #555; }
+    .price-phase {
       font-family: 'IBM Plex Sans', serif;
       font-style: italic;
+      font-size: clamp(18px, 2vw, 26px);
       font-weight: 300;
-      font-size: 22px;
-      margin-bottom: 8px;
+      margin-bottom: 1.5vh;
     }
-    .col-card.dark .col-card-title { color: var(--white); }
-    .col-card-price {
-      font-size: 36px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      margin: 16px 0 8px;
+    .price-card.featured .price-phase { color: var(--white); }
+    .price-amount {
+      font-size: clamp(36px, 4.5vw, 58px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--black);
     }
-    .col-card.dark .col-card-price { color: var(--white); }
-    .col-card-note {
+    .price-card.featured .price-amount { color: var(--white); }
+    .price-note {
       font-size: 12px;
       color: var(--gray-400);
+      margin-top: 0.8vh;
+      font-weight: 300;
     }
-    .col-card.dark .col-card-note { color: var(--gray-600); }
+    .price-card.featured .price-note { color: #555; }
 
-    /* ── STEPS ── */
-    .steps {
-      margin-top: 40px;
+    .total-strip {
+      margin-top: 2.5vh;
+      padding: 2vh 2.5vw;
+      background: var(--black);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .total-label { font-size: 13px; font-weight: 300; color: #666; }
+    .total-val { font-size: clamp(22px, 2.5vw, 32px); font-weight: 600; letter-spacing: -0.02em; }
+
+    /* ── STEPS (CTA) ── */
+    .step-list {
+      margin-top: 3vh;
       display: flex;
       flex-direction: column;
       gap: 0;
-      counter-reset: step;
     }
-    .step {
+    .step-row {
       display: flex;
-      gap: 32px;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--gray-200);
       align-items: flex-start;
+      gap: 2vw;
+      padding: 2.2vh 0;
+      border-bottom: 1px solid #1e1e1e;
     }
-    .step:first-child { border-top: 1px solid var(--gray-200); }
-    .step-num {
+    .step-row:first-child { border-top: 1px solid #1e1e1e; }
+    .step-n {
       font-size: 11px;
-      font-weight: 500;
       letter-spacing: 0.08em;
-      color: var(--gray-400);
+      color: #444;
       min-width: 20px;
+      padding-top: 2px;
     }
-    .step-text {
-      font-size: 15px;
-      font-weight: 300;
+    .step-body { font-size: clamp(13px, 1.4vw, 17px); font-weight: 300; color: #ccc; }
+    .step-body strong { color: var(--white); font-weight: 500; }
+
+    /* ── HIGHLIGHT ACCENT BOX ── */
+    .accent-box {
+      background: var(--accent);
       color: var(--black);
-    }
-    .step-text strong { font-weight: 500; }
-
-    /* ── HIGHLIGHT BOX ── */
-    .highlight-box {
-      background: var(--black);
-      color: var(--white);
-      padding: 48px;
-      margin-top: 48px;
-      text-align: center;
-    }
-    .highlight-box .section-title {
-      color: var(--white);
-      margin: 0 auto 16px;
-    }
-    .highlight-box p {
-      font-size: 14px;
-      color: var(--gray-400);
-      max-width: 480px;
-      margin: 0 auto;
+      padding: 2.5vh 2.5vw;
+      margin-top: 3vh;
+      font-size: clamp(14px, 1.5vw, 18px);
+      font-weight: 500;
+      line-height: 1.4;
+      max-width: 60vw;
     }
 
-    /* ── CTA ── */
-    .cta-section {
-      background: var(--black);
-      min-height: 60vh;
-      color: var(--white);
+    /* ── TWO COL LAYOUT ── */
+    .two-col-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+      align-items: center;
+      height: 100%;
+    }
+    .col-left { display: flex; flex-direction: column; justify-content: center; }
+    .col-right {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      align-items: flex-start;
-      padding: 100px 10vw;
-      max-width: 100%;
+      gap: 1px;
     }
-    .cta-section .section-title { color: var(--white); }
-    .cta-section .section-body { color: var(--gray-400); }
-    .cta-steps {
-      margin-top: 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .cta-step {
-      display: flex;
-      gap: 24px;
-      padding: 18px 0;
-      border-bottom: 1px solid #222;
-    }
-    .cta-step:first-child { border-top: 1px solid #222; }
-    .cta-step-num {
-      font-size: 11px;
-      color: #555;
-      min-width: 20px;
-    }
-    .cta-step-text {
-      font-size: 14px;
-      font-weight: 300;
-      color: #ccc;
-    }
-    .cta-step-text strong { color: var(--white); font-weight: 500; }
-    .cta-tag {
-      margin-top: 48px;
-      font-size: 11px;
-      letter-spacing: 0.12em;
+
+    /* ── PHASE TAG ── */
+    .phase-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #444;
-    }
-
-    /* ── TOTAL BAR ── */
-    .total-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 32px;
-      padding: 24px 32px;
-      background: var(--gray-100);
+      padding: 5px 12px;
       border: 1px solid var(--gray-200);
-    }
-    .total-label {
-      font-size: 13px;
       color: var(--gray-600);
-      font-weight: 300;
+      margin-bottom: 2vh;
+      width: fit-content;
     }
-    .total-price {
-      font-size: 24px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-    }
+    .slide-dark .phase-tag { border-color: #222; color: #555; }
 
-    /* ── FOOTER ── */
-    footer {
-      padding: 32px 48px;
-      border-top: 1px solid var(--gray-200);
+    /* ── NAV ── */
+    #nav {
+      position: fixed;
+      bottom: 3vh;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: var(--white);
+      gap: 12px;
+      z-index: 999;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      padding: 10px 20px;
+      border: 1px solid #222;
     }
-    footer span {
-      font-size: 12px;
-      color: var(--gray-400);
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #333;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .dot.active { background: var(--white); transform: scale(1.4); }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: #555;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 4px;
+      transition: color 0.2s;
+      line-height: 1;
+    }
+    .nav-btn:hover { color: var(--white); }
+    .slide-counter {
+      font-size: 11px;
+      color: #444;
+      letter-spacing: 0.06em;
+      min-width: 36px;
+      text-align: center;
     }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 700px) {
-      nav { padding: 16px 24px; }
-      section { padding: 100px 24px 60px; }
-      .cover, .cta-section { padding: 100px 24px 60px; }
-      .two-col { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 8px; text-align: center; }
-      .total-bar { flex-direction: column; gap: 8px; text-align: center; }
+    /* ── LOGO ── */
+    .logo {
+      position: fixed;
+      top: 3vh;
+      left: 3vw;
+      font-family: 'IBM Plex Sans', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 13px;
+      color: #444;
+      z-index: 999;
+      letter-spacing: 0.02em;
     }
+    .logo strong { font-style: normal; font-weight: 400; color: #666; }
+
+    /* ── DECORATIVE BG ELEMENTS ── */
+    .bg-number {
+      position: absolute;
+      right: 5vw;
+      bottom: 6vh;
+      font-family: 'IBM Plex Sans', serif;
+      font-weight: 600;
+      font-size: 22vw;
+      color: #0f0f0f;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.05em;
+    }
+    .slide-light .bg-number { color: #f0f0f0; }
   </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <span class="nav-logo">NovaFlow Media</span>
-  <span class="nav-tag">Proposition · Samuel Moyo</span>
-</nav>
+<span class="logo"><strong>NovaFlow</strong> Media</span>
 
-<!-- COVER -->
-<section class="full-bleed">
-  <div class="cover">
-    <p class="cover-eyebrow">NovaFlow Media · Mars 2026</p>
-    <h1 class="cover-title">Votre Instagram, de zéro à une machine d'attraction.</h1>
+<div id="deck">
+
+  <!-- SLIDE 1 — COVER -->
+  <div class="slide slide-dark active" data-slide="1">
+    <div class="bg-number">01</div>
+    <div class="cover-badge">
+      <span>●</span> Proposition exclusive · Mars 2026
+    </div>
+    <h1 class="cover-title">Ton Instagram,<br>de zéro à une<br><strong>machine d'attraction.</strong></h1>
     <div class="cover-divider"></div>
-    <p class="cover-sub">Accompagnement stratégie & contenu — conçu pour Samuel Moyo, Swiss Life Select.</p>
-    <p class="cover-meta" style="margin-top: 48px;">2 phases · Rebranding + Contenu long terme · Done For You</p>
+    <p class="cover-sub">Conçu pour Samuel Moyo · Swiss Life Select<br>2 phases · Rebranding + Contenu long terme · Done For You</p>
   </div>
-</section>
 
-<!-- LE CONSTAT -->
-<section>
-  <p class="section-eyebrow">01 — Le constat</p>
-  <h2 class="section-title">Vous avez un profil Instagram. Mais il ne travaille pas pour vous.</h2>
-  <p class="section-body">Aujourd'hui, votre compte ne reflète pas vraiment qui vous êtes. Il n'attire pas les recrues que vous cherchez, et il ne construit pas votre crédibilité auprès de vos prospects.</p>
-  <p class="section-body">Pourtant, votre parcours, votre expertise chez Swiss Life Select — ils ont une valeur énorme. Il manque juste le système pour les mettre en avant.</p>
-
-  <div class="item-list">
-    <div class="item">
-      <span class="item-num">—</span>
-      <div class="item-content">
-        <p class="item-title">Pas de positionnement clair</p>
-        <p class="item-desc">Votre profil ne dit pas en 3 secondes ce que vous faites, pour qui, et pourquoi vous choisir.</p>
+  <!-- SLIDE 2 — CONSTAT -->
+  <div class="slide slide-light" data-slide="2">
+    <div class="bg-number">02</div>
+    <p class="eyebrow">Le constat</p>
+    <h2 class="title">Ton profil existe.<br>Mais il ne <em>travaille</em><br>pas pour toi.</h2>
+    <div class="item-grid" style="margin-top: 4vh; grid-template-columns: repeat(3, 1fr);">
+      <div class="item-cell">
+        <p class="item-num">01</p>
+        <p class="item-name">Pas de positionnement clair</p>
+        <p class="item-desc">En 3 secondes, personne ne comprend ce que tu fais, pour qui, et pourquoi te choisir toi.</p>
+      </div>
+      <div class="item-cell">
+        <p class="item-num">02</p>
+        <p class="item-name">Zéro attraction organique</p>
+        <p class="item-desc">Ni recrues qualifiées, ni prospects ne viennent naturellement via ton compte aujourd'hui.</p>
+      </div>
+      <div class="item-cell">
+        <p class="item-num">03</p>
+        <p class="item-name">Ton histoire est invisible</p>
+        <p class="item-desc">Ton parcours Swiss Life Select est une preuve de crédibilité puissante. Elle n'est nulle part.</p>
       </div>
     </div>
-    <div class="item">
-      <span class="item-num">—</span>
-      <div class="item-content">
-        <p class="item-title">Aucune attraction organique</p>
-        <p class="item-desc">Ni recrues, ni prospects qualifiés ne viennent naturellement via votre compte.</p>
-      </div>
-    </div>
-    <div class="item">
-      <span class="item-num">—</span>
-      <div class="item-content">
-        <p class="item-title">Votre histoire n'est pas racontée</p>
-        <p class="item-desc">Votre parcours Swiss Life Select est une preuve de crédibilité puissante — elle n'est nulle part visible.</p>
-      </div>
+    <div class="accent-box" style="margin-top: 3vh;">
+      Pourtant, ton expertise a une valeur énorme. Il manque juste le système pour la mettre en avant.
     </div>
   </div>
-</section>
 
-<!-- APPROCHE -->
-<section style="background: var(--gray-100);">
-  <p class="section-eyebrow">02 — Notre approche</p>
-  <h2 class="section-title">Deux phases. Un objectif : un Instagram qui attire.</h2>
-  <p class="section-body">On travaille en deux temps. D'abord, on repart de zéro et on construit les fondations. Ensuite, on crée du contenu régulier qui fait grandir votre audience mois après mois.</p>
-  <p class="section-body" style="margin-top: 8px;">Vous filmez. Vous vivez votre activité. On s'occupe du reste.</p>
-
-  <div class="two-col" style="margin-top: 40px;">
-    <div class="col-card">
-      <p class="col-card-eyebrow">Phase 1</p>
-      <p class="col-card-title">Rebranding complet</p>
-      <p style="font-size: 13px; color: var(--gray-600); font-weight: 300; margin-top: 12px;">Done For You · 1 mois · Effort minimal de votre côté</p>
-    </div>
-    <div class="col-card dark">
-      <p class="col-card-eyebrow">Phase 2</p>
-      <p class="col-card-title">Accompagnement contenu</p>
-      <p style="font-size: 13px; color: #666; font-weight: 300; margin-top: 12px;">4 mois · 5 posts/semaine · 100% montage délégué</p>
-    </div>
-  </div>
-</section>
-
-<!-- PHASE 1 -->
-<section>
-  <p class="section-eyebrow">03 — Phase 1 · Rebranding</p>
-  <h2 class="section-title">Le rebranding. Done For You.</h2>
-  <p class="section-body">En un mois, votre Instagram est transformé. Votre seule action : nous envoyer vos photos et faire le tournage podcast déjà réservé.</p>
-
-  <div class="item-list">
-    <div class="item">
-      <span class="item-num">01</span>
-      <div class="item-content">
-        <p class="item-title">Stratégie d'image</p>
-        <p class="item-desc">Document PDF complet — l'image que vous voulez donner en ligne et la feuille de route pour y arriver.</p>
+  <!-- SLIDE 3 — APPROCHE -->
+  <div class="slide slide-dark" data-slide="3">
+    <div class="bg-number">03</div>
+    <p class="eyebrow">Notre approche</p>
+    <h2 class="title">Deux phases.<br>Un seul objectif.</h2>
+    <p class="subtitle">Tu filmes. Tu vis ton activité. On s'occupe du reste.</p>
+    <div class="item-grid" style="margin-top: 4vh; grid-template-columns: 1fr 1fr;">
+      <div class="item-cell" style="background: #141414; padding: 3vh 2.5vw;">
+        <p class="item-num" style="font-size: 32px; color: #222; font-family: 'IBM Plex Sans', serif; font-weight: 600;">01</p>
+        <p class="item-name" style="font-size: clamp(18px, 2vw, 26px); font-family: 'IBM Plex Sans', serif; font-style: italic; font-weight: 300; color: white; margin: 1vh 0;">Rebranding complet</p>
+        <p class="item-desc">Done For You · 1 mois · effort minimal de ta part</p>
       </div>
-    </div>
-    <div class="item">
-      <span class="item-num">02</span>
-      <div class="item-content">
-        <p class="item-title">Story Highlights — 4 séquences</p>
-        <p class="item-desc">5 stories par highlight : Mon Histoire · Témoignage Client · Valeur · Recrutement.</p>
-      </div>
-    </div>
-    <div class="item">
-      <span class="item-num">03</span>
-      <div class="item-content">
-        <p class="item-title">Nouvelle bio Instagram</p>
-        <p class="item-desc">Repositionnée, claire, orientée recrutement et prospects qualifiés.</p>
-      </div>
-    </div>
-    <div class="item">
-      <span class="item-num">04</span>
-      <div class="item-content">
-        <p class="item-title">18 posts prêts à publier</p>
-        <p class="item-desc">Contenu sur 2 semaines pour remettre votre compte à plat et lancer la dynamique.</p>
-      </div>
-    </div>
-    <div class="item">
-      <span class="item-num">05</span>
-      <div class="item-content">
-        <p class="item-title">Audit + nettoyage des anciens posts</p>
-        <p class="item-desc">On identifie ce qu'on garde, ce qu'on supprime pour être cohérent avec votre nouvelle image.</p>
-      </div>
-    </div>
-    <div class="item">
-      <span class="item-num">06</span>
-      <div class="item-content">
-        <p class="item-title">9 vidéos podcast montées</p>
-        <p class="item-desc">Extraites de votre tournage existant. On vous guide si quelques vidéos complémentaires sont nécessaires.</p>
-      </div>
-    </div>
-    <div class="item">
-      <span class="item-num">07</span>
-      <div class="item-content">
-        <p class="item-title">9 carrousels statiques</p>
-        <p class="item-desc">3 à 7 slides, centrés sur votre activité, votre expertise et votre parcours Swiss Life Select.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PHASE 2 -->
-<section style="background: var(--gray-100);">
-  <p class="section-eyebrow">04 — Phase 2 · Accompagnement</p>
-  <h2 class="section-title">4 mois pour construire votre audience.</h2>
-  <p class="section-body">On maintient une cadence de contenu régulière, on analyse ce qui fonctionne et on amplifie avec la publicité Meta.</p>
-
-  <div class="item-list">
-    <div class="item">
-      <span class="item-num">—</span>
-      <div class="item-content">
-        <p class="item-title">5 posts par semaine</p>
-        <p class="item-desc">Mix autorité (style coaching) + authenticité (face caméra, téléphone). Votre histoire Swiss Life Select au cœur.</p>
-      </div>
-    </div>
-    <div class="item">
-      <span class="item-num">—</span>
-      <div class="item-content">
-        <p class="item-title">1 Reel par semaine — 100% monté</p>
-        <p class="item-desc">Vous filmez, on monte. Aucun temps passé en édition de votre côté.</p>
-      </div>
-    </div>
-    <div class="item">
-      <span class="item-num">—</span>
-      <div class="item-content">
-        <p class="item-title">1 call hebdomadaire</p>
-        <p class="item-desc">Pour aligner, valider, ajuster. On avance ensemble chaque semaine.</p>
-      </div>
-    </div>
-    <div class="item">
-      <span class="item-num">—</span>
-      <div class="item-content">
-        <p class="item-title">Analyse mensuelle</p>
-        <p class="item-desc">Ce qui a marché, ce qui n'a pas marché, comment on améliore le mois suivant.</p>
-      </div>
-    </div>
-    <div class="item">
-      <span class="item-num">—</span>
-      <div class="item-content">
-        <p class="item-title">Publicité Meta intégrée</p>
-        <p class="item-desc">Retargeting des personnes qui ont déjà interagi avec vos contenus — pour amplifier sans repartir de zéro.</p>
-      </div>
-    </div>
-    <div class="item">
-      <span class="item-num">—</span>
-      <div class="item-content">
-        <p class="item-title">Support WhatsApp illimité</p>
-        <p class="item-desc">Une question, une idée, un blocage — on est disponibles. Réponse sous 24h.</p>
+      <div class="item-cell" style="background: var(--accent); padding: 3vh 2.5vw;">
+        <p class="item-num" style="font-size: 32px; color: rgba(0,0,0,0.15); font-family: 'IBM Plex Sans', serif; font-weight: 600;">02</p>
+        <p class="item-name" style="font-size: clamp(18px, 2vw, 26px); font-family: 'IBM Plex Sans', serif; font-style: italic; font-weight: 300; color: black; margin: 1vh 0;">Accompagnement contenu</p>
+        <p class="item-desc" style="color: #333;">4 mois · 5 posts/semaine · 100% montage délégué</p>
       </div>
     </div>
   </div>
 
-  <div class="highlight-box">
-    <h3 class="section-title" style="font-size: 22px; text-align: center;">En 4 mois : un Instagram qui retrace votre parcours Swiss Life Select, attire de nouveaux recrues et convertit des prospects en rendez-vous.</h3>
-  </div>
-</section>
-
-<!-- INVESTISSEMENT -->
-<section>
-  <p class="section-eyebrow">05 — Investissement</p>
-  <h2 class="section-title">Votre investissement.</h2>
-
-  <div class="two-col">
-    <div class="col-card">
-      <p class="col-card-eyebrow">Phase 1 — Rebranding</p>
-      <p class="col-card-title">Done For You · 1 mois</p>
-      <p class="col-card-price">CHF 3'500</p>
-      <p class="col-card-note">Paiement en une fois au démarrage</p>
-    </div>
-    <div class="col-card dark">
-      <p class="col-card-eyebrow">Phase 2 — Accompagnement</p>
-      <p class="col-card-title">4 mois · tout inclus</p>
-      <p class="col-card-price">CHF 7'500</p>
-      <p class="col-card-note">Paiement mensuel ou en une fois</p>
-    </div>
-  </div>
-
-  <div class="total-bar">
-    <span class="total-label">Les deux phases ensemble</span>
-    <span class="total-price">CHF 11'000</span>
-  </div>
-</section>
-
-<!-- PROCHAINES ÉTAPES -->
-<section class="full-bleed">
-  <div class="cta-section">
-    <p class="section-eyebrow" style="color: #555;">06 — Prochaines étapes</p>
-    <h2 class="section-title" style="color: white;">Prêt à commencer, Samuel ?</h2>
-    <p class="section-body">Voilà comment ça se passe concrètement — de votre go au premier contenu publié.</p>
-
-    <div class="cta-steps">
-      <div class="cta-step">
-        <span class="cta-step-num">01</span>
-        <span class="cta-step-text"><strong>Vous nous confirmez votre go</strong> — par message ou en répondant à ce Loom.</span>
+  <!-- SLIDE 4 — PHASE 1 LIVR. -->
+  <div class="slide slide-light" data-slide="4">
+    <div class="bg-number">04</div>
+    <p class="eyebrow">Phase 1 · Rebranding Done For You</p>
+    <h2 class="title" style="font-size: clamp(26px, 3.5vw, 46px);">Ta seule action : nous envoyer<br>tes photos + faire le tournage podcast.</h2>
+    <div class="item-grid" style="grid-template-columns: repeat(4, 1fr); margin-top: 3vh;">
+      <div class="item-cell">
+        <p class="item-num">01</p>
+        <p class="item-name">Stratégie d'image</p>
+        <p class="item-desc">PDF complet — l'image à projeter en ligne et la feuille de route.</p>
       </div>
-      <div class="cta-step">
-        <span class="cta-step-num">02</span>
-        <span class="cta-step-text"><strong>Call de démarrage</strong> — 30 min pour aligner la stratégie et les accès.</span>
+      <div class="item-cell">
+        <p class="item-num">02</p>
+        <p class="item-name">Story Highlights × 4</p>
+        <p class="item-desc">Mon Histoire · Témoignage Client · Valeur · Recrutement</p>
       </div>
-      <div class="cta-step">
-        <span class="cta-step-num">03</span>
-        <span class="cta-step-text"><strong>Vous nous envoyez vos photos + accès Instagram</strong> — on prend en main.</span>
+      <div class="item-cell">
+        <p class="item-num">03</p>
+        <p class="item-name">Nouvelle bio</p>
+        <p class="item-desc">Repositionnée, claire, orientée recrutement & prospects.</p>
       </div>
-      <div class="cta-step">
-        <span class="cta-step-num">04</span>
-        <span class="cta-step-text"><strong>On démarre sous 48h</strong> — rebranding en cours, livrables dans le mois.</span>
+      <div class="item-cell">
+        <p class="item-num">04</p>
+        <p class="item-name">18 posts prêts</p>
+        <p class="item-desc">2 semaines de contenu pour relancer la dynamique.</p>
+      </div>
+      <div class="item-cell">
+        <p class="item-num">05</p>
+        <p class="item-name">Audit anciens posts</p>
+        <p class="item-desc">On garde ce qui marche, on supprime ce qui nuit.</p>
+      </div>
+      <div class="item-cell">
+        <p class="item-num">06</p>
+        <p class="item-name">9 vidéos montées</p>
+        <p class="item-desc">Extraites du podcast. On te guide si re-tournage nécessaire.</p>
+      </div>
+      <div class="item-cell">
+        <p class="item-num">07</p>
+        <p class="item-name">9 carrousels</p>
+        <p class="item-desc">3–7 slides, ton activité et parcours Swiss Life Select.</p>
+      </div>
+      <div class="item-cell" style="background: var(--black); display: flex; align-items: center; justify-content: center;">
+        <p style="font-family: 'IBM Plex Sans', serif; font-style: italic; font-weight: 300; font-size: clamp(22px, 2.5vw, 32px); color: var(--white); text-align: center; line-height: 1.2;">En 1 mois,<br>ton compte est<br>transformé.</p>
       </div>
     </div>
-
-    <p class="cta-tag" style="margin-top: 64px;">Antoine & Elio · NovaFlow Media · novaflowmedia.ch</p>
   </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <span>NovaFlow Media — Proposition pour Samuel Moyo · Swiss Life Select</span>
-  <span>Mars 2026</span>
-</footer>
+  <!-- SLIDE 5 — PHASE 2 -->
+  <div class="slide slide-dark" data-slide="5">
+    <div class="bg-number">05</div>
+    <div class="two-col-layout">
+      <div class="col-left">
+        <p class="eyebrow">Phase 2 · Accompagnement 4 mois</p>
+        <h2 class="title">On construit<br>ton audience.<br><em>Ensemble.</em></h2>
+        <p class="subtitle" style="margin-top: 2vh;">Tu filmes, on monte. On analyse, on ajuste. Chaque semaine, ton compte grandit.</p>
+      </div>
+      <div class="col-right">
+        <div class="item-cell" style="background: #141414; padding: 2vh 2vw; border-bottom: 1px solid #1e1e1e;">
+          <p class="item-name">5 posts / semaine</p>
+          <p class="item-desc">Mix autorité (coaching) + authenticité (face caméra)</p>
+        </div>
+        <div class="item-cell" style="background: #141414; padding: 2vh 2vw; border-bottom: 1px solid #1e1e1e;">
+          <p class="item-name">1 Reel / semaine — 100% monté</p>
+          <p class="item-desc">Tu filmes. On s'occupe de tout le reste.</p>
+        </div>
+        <div class="item-cell" style="background: #141414; padding: 2vh 2vw; border-bottom: 1px solid #1e1e1e;">
+          <p class="item-name">1 call hebdo + analyse mensuelle</p>
+          <p class="item-desc">Ce qui marche, ce qu'on améliore, comment on accélère.</p>
+        </div>
+        <div class="item-cell" style="background: #141414; padding: 2vh 2vw; border-bottom: 1px solid #1e1e1e;">
+          <p class="item-name">Pub Meta intégrée</p>
+          <p class="item-desc">Retargeting des gens qui ont interagi avec tes contenus.</p>
+        </div>
+        <div class="item-cell" style="background: #141414; padding: 2vh 2vw;">
+          <p class="item-name">Support WhatsApp illimité</p>
+          <p class="item-desc">Une question, un blocage — réponse sous 24h.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- SLIDE 6 — OBJECTIF CHIFFRÉ -->
+  <div class="slide slide-gray" data-slide="6">
+    <div class="bg-number">06</div>
+    <p class="eyebrow">L'objectif en 4 mois</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: #1e1e1e; margin-top: 3vh; border: 1px solid #1e1e1e;">
+      <div style="background: #0d0d0d; padding: 4vh 2.5vw;">
+        <p style="font-family: 'IBM Plex Sans', serif; font-weight: 600; font-size: clamp(48px, 6vw, 80px); color: var(--accent); line-height: 1; letter-spacing: -0.03em;">×5</p>
+        <p style="font-size: clamp(13px, 1.3vw, 16px); font-weight: 300; color: #666; margin-top: 1.5vh; line-height: 1.5;">Posts par semaine, cohérents, montés, publiés.</p>
+      </div>
+      <div style="background: #0d0d0d; padding: 4vh 2.5vw;">
+        <p style="font-family: 'IBM Plex Sans', serif; font-weight: 600; font-size: clamp(48px, 6vw, 80px); color: var(--white); line-height: 1; letter-spacing: -0.03em;">4<span style="font-size: 0.5em; color: #555;">mois</span></p>
+        <p style="font-size: clamp(13px, 1.3vw, 16px); font-weight: 300; color: #666; margin-top: 1.5vh; line-height: 1.5;">Pour construire une audience qualifiée et durable.</p>
+      </div>
+      <div style="background: #0d0d0d; padding: 4vh 2.5vw;">
+        <p style="font-family: 'IBM Plex Sans', serif; font-weight: 600; font-size: clamp(48px, 6vw, 80px); color: var(--white); line-height: 1; letter-spacing: -0.03em;">0</p>
+        <p style="font-size: clamp(13px, 1.3vw, 16px); font-weight: 300; color: #666; margin-top: 1.5vh; line-height: 1.5;">Temps passé en montage vidéo. On prend tout en charge.</p>
+      </div>
+    </div>
+    <div class="accent-box" style="max-width: 80vw; margin-top: 3vh; font-size: clamp(14px, 1.5vw, 20px);">
+      En 4 mois : un Instagram qui retrace ton parcours Swiss Life Select, attire de nouvelles recrues et convertit des prospects en rendez-vous.
+    </div>
+  </div>
+
+  <!-- SLIDE 7 — INVESTISSEMENT -->
+  <div class="slide slide-light" data-slide="7">
+    <div class="bg-number">07</div>
+    <p class="eyebrow">Ton investissement</p>
+    <h2 class="title" style="margin-bottom: 3vh;">Simple.<br>Transparent.</h2>
+    <div class="price-row">
+      <div class="price-card">
+        <p class="price-tag">Phase 1 — Rebranding</p>
+        <p class="price-phase">Done For You · 1 mois</p>
+        <p class="price-amount">CHF 3'500</p>
+        <p class="price-note">Paiement en une fois au démarrage</p>
+      </div>
+      <div class="price-card featured">
+        <p class="price-tag">Phase 2 — Accompagnement</p>
+        <p class="price-phase">4 mois · tout inclus</p>
+        <p class="price-amount">CHF 7'500</p>
+        <p class="price-note">Mensuel ou en une fois</p>
+      </div>
+    </div>
+    <div class="total-strip">
+      <span class="total-label">Les deux phases · Accompagnement complet A→Z</span>
+      <span class="total-val">CHF 11'000</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 8 — CTA -->
+  <div class="slide slide-dark" data-slide="8">
+    <div class="bg-number">08</div>
+    <p class="eyebrow">Prochaines étapes</p>
+    <h2 class="title">Prêt à commencer,<br><em>Samuel ?</em></h2>
+    <div class="step-list" style="max-width: 55vw; margin-top: 3vh;">
+      <div class="step-row">
+        <span class="step-n">01</span>
+        <span class="step-body"><strong>Tu nous confirmes ton go</strong> — par message ou en répondant à ce Loom.</span>
+      </div>
+      <div class="step-row">
+        <span class="step-n">02</span>
+        <span class="step-body"><strong>Call de démarrage · 30 min</strong> — on aligne la stratégie et les accès.</span>
+      </div>
+      <div class="step-row">
+        <span class="step-n">03</span>
+        <span class="step-body"><strong>Tu nous envoies tes photos + accès Instagram</strong> — on prend tout en main.</span>
+      </div>
+      <div class="step-row">
+        <span class="step-n">04</span>
+        <span class="step-body"><strong>On démarre sous 48h</strong> — rebranding en cours, livrables dans le mois.</span>
+      </div>
+    </div>
+    <p style="margin-top: 4vh; font-size: 12px; color: #333; letter-spacing: 0.1em; text-transform: uppercase;">Antoine & Elio · NovaFlow Media</p>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- NAVIGATION -->
+<div id="nav">
+  <button class="nav-btn" id="prevBtn">←</button>
+  <div id="dots"></div>
+  <span class="slide-counter" id="counter">1 / 8</span>
+  <button class="nav-btn" id="nextBtn">→</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsContainer = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  let current = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(d);
+  });
+
+  function goTo(n) {
+    if (n < 0 || n >= slides.length) return;
+    slides[current].classList.remove('active');
+    slides[current].classList.add('exit');
+    setTimeout(() => slides[current - (current > n ? 0 : 0)].classList.remove('exit'), 500);
+
+    // remove exit from old
+    const old = current;
+    current = n;
+
+    setTimeout(() => slides[old].classList.remove('exit'), 500);
+    slides[current].classList.add('active');
+
+    // dots
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+    counter.textContent = `${current + 1} / ${slides.length}`;
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') goTo(current + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(current - 1);
+  });
+
+  // Touch swipe
+  let touchX = 0;
+  document.addEventListener('touchstart', e => touchX = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const dx = touchX - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 50) goTo(current + (dx > 0 ? 1 : -1));
+  });
+</script>
 </body>
 </html>
